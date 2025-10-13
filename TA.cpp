@@ -1,32 +1,33 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
-    int n, cari, posisi = -1;
-    cout << "Masukkan jumlah elemen array: ";
-    cin >> n;
+    string karyawan[] = {"Andi", "Budi", "Citra", "Dwi", "Eka", "Fajar", "Gita"};
+    int jumlah = sizeof(karyawan) / sizeof(karyawan[0]);
 
-    int data[n];
-    cout << "Masukkan elemen array:\n";
-    for (int i = 0; i < n; i++) {
-        cout << "Data ke-" << i + 1 << ": ";
-        cin >> data[i];
-    }
+    string namaInput;
+    bool ditemukan = false;
+    int posisi = -1;
 
-    cout << "\nMasukkan nilai yang ingin dicari: ";
-    cin >> cari;
+    cout << "=== Sistem Absensi Harian ===" << endl;
+    cout << "Masukkan nama Anda untuk absensi: ";
+    getline(cin, namaInput);
 
-    for (int i = 0; i < n; i++) {
-        if (data[i] == cari) {
+    for (int i = 0; i < jumlah; i++) {
+        if (karyawan[i] == namaInput) {
+            ditemukan = true;
             posisi = i;
             break;
         }
     }
 
-    if (posisi != -1)
-        cout << "\nData ditemukan pada indeks ke-" << posisi << endl;
-    else
-        cout << "\nData tidak ditemukan dalam array.\n";
+    if (ditemukan) {
+        cout << "Selamat datang, " << karyawan[posisi] << "!" << endl;
+        cout << "Status: Kehadiran Anda telah tercatat." << endl;
+    } else {
+        cout << "Maaf, nama \"" << namaInput << "\" tidak terdaftar dalam sistem absensi." << endl;
+    }
 
     return 0;
 }
